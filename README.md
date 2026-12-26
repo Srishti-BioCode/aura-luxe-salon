@@ -3,7 +3,7 @@
 
 
 Helping local salons, spas, and beauty studios attract more walk-ins and online appointments with a luxury digital presence.
-🔗 Live Demo: [https://aura-luxe-salon-live.vercel.app/ dekho]
+🔗 Live Demo: [https://aura-luxe-salon-live.vercel.app/]
 
 🎯 Problem Statement
 
