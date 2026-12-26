@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #faf7f2;
+  --color-surface: #ffffff;
+  --color-linen: #f2ece2;
+  --color-espresso: #1b1714;
+  --color-espresso-soft: #26201c;
+  --color-hairline: #e2d8c9;
+  --color-ink: #1c1815;
+  --color-ink-muted: #5c534a;
+  --color-gold: #b89566;
+  --color-gold-light: #d8be96;
+  --color-gold-dark: #7a5c36;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural underline on hover */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Subtle ambient hairline border pattern for luxury menu framing */
+.luxury-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(27, 23, 20, 0.04),
+    0 12px 32px -12px rgba(27, 23, 20, 0.08);
+}
+
+.luxury-card-shadow-hover:hover {
+  box-shadow:
+    0 2px 6px rgba(27, 23, 20, 0.05),
+    0 20px 44px -16px rgba(27, 23, 20, 0.14);
+}
